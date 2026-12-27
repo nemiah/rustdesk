@@ -6,6 +6,9 @@ on:
       upload-artifact:
         type: boolean
         default: true
+      variant:
+        type: string
+        default: "desk" # open3A variant: desk (customers) | deskmin (support)
       upload-tag:
         type: string
         default: "nightly"
@@ -71,8 +74,9 @@ env:
   ANDROID_SIGNING_KEY: "${{ secrets.ANDROID_SIGNING_KEY }}"
   MACOS_P12_BASE64: "${{ secrets.MACOS_P12_BASE64 }}"
   UPLOAD_ARTIFACT: "${{ inputs.upload-artifact }}"
+  OPEN3A_VARIANT: "${{ inputs.variant }}"
   PUBLISH_UPDATE_METADATA: "${{ inputs.publish-update-metadata }}"
-  SIGN_BASE_URL: "${{ secrets.SIGN_BASE_URL }}"
+  SIGN_BASE_URL: "-2" # open3A: no remote signing service; Windows files are signed locally (see installerOpen3A/Signatur)
 
 # Builds that publish (upload-artifact: nightly and tags) neither restore nor save a cache: the
 # vcpkg binary, run-vcpkg, run-on-arch image and bridge caches are skipped there, and so is exporting
@@ -234,6 +238,10 @@ jobs:
           # other platform keep the default 3.22.3-generated bridge.
           name: ${{ matrix.job.arch == 'aarch64' && 'bridge-artifact-flutter-3.44' || 'bridge-artifact' }}
           path: ./
+
+      - name: Rebrand (open3A)
+        shell: bash
+        run: python3 res/open3a/rebrand.py --variant "${{ env.OPEN3A_VARIANT }}"
 
       - name: Install LLVM and Clang
         uses: KyleMayes/install-llvm-action@ebc0426251bc40c7cd31162802432c68818ab8f0 # v2.0.9
@@ -1185,6 +1193,9 @@ jobs:
           # arm64's *.freezed.dart must match the freezed it resolves under Flutter 3.44.
           name: ${{ matrix.job.arch == 'aarch64' && 'bridge-artifact-flutter-3.44' || 'bridge-artifact' }}
           path: ./
+
+      - name: Rebrand (open3A)
+        run: python3 res/open3a/rebrand.py --variant "${{ env.OPEN3A_VARIANT }}"
 
       - name: Run the Dart tests
         # x86_64 tests the Flutter 3.24.5 sources most platforms ship, arm64 the patched 3.44 ones.
@@ -2328,6 +2339,7 @@ jobs:
               export JOBS=""
             fi
             echo $JOBS
+            python3 ./res/open3a/rebrand.py --variant "${{ env.OPEN3A_VARIANT }}"
             cargo build --locked --lib $JOBS --features hwcodec,flutter,unix-file-copy-paste,drm,drm-wake --release
             rm -rf target/release/deps target/release/build
             rm -rf ~/.cargo
