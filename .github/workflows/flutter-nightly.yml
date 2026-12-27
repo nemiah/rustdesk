@@ -2,21 +2,15 @@ name: Flutter Nightly Build
 
 on:
   schedule:
-    # open3A Desk + open3A Deskmin, every night
+    # open3A Desk (customer build) every night
     - cron: "0 0 * * *"
   workflow_dispatch:
 
 jobs:
   run-flutter-nightly-build:
-    strategy:
-      fail-fast: false
-      matrix:
-        variant: [desk, deskmin]
     uses: ./.github/workflows/flutter-build.yml
     secrets: inherit
     with:
       upload-artifact: true
-      # separate release tags so the two variants' files don't overwrite each other:
-      # desk -> "nightly", deskmin -> "nightly-deskmin"
-      upload-tag: ${{ matrix.variant == 'desk' && 'nightly' || 'nightly-deskmin' }}
-      variant: ${{ matrix.variant }}
+      upload-tag: "nightly"
+      variant: "desk"
