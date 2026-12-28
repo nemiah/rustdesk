@@ -61,3 +61,6 @@ flutter/web/
 # Local git worktrees
 .worktrees/
 flutter/*.sh
+
+# open3A branding assets (repo-wide *png/*svg would exclude them)
+!res/open3a/**
