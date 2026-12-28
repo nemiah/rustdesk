@@ -151,9 +151,12 @@ def main():
         ("open3a-128.png", "res/128x128.png"),
         ("open3a-256.png", "res/128x128@2x.png"),
         ("open3a-1024.png", "res/icon.png"),
-        ("open3a-512.png", "flutter/assets/logo.png"),
-        ("open3a-512.png", "flutter/assets/logo_light.png"),
-        ("open3a-light-512.png", "flutter/assets/logo_dark.png"),
+        # horizontal wordmark for the in-app logo (home page, max 300x60)
+        ("open3a-h.png", "flutter/assets/logo.png"),
+        ("open3a-h.png", "flutter/assets/logo_light.png"),
+        ("open3a-h-light.png", "flutter/assets/logo_dark.png"),
+        # square logo for loadIcon() (assets/icon.png is gitignored upstream)
+        ("open3a-512.png", "flutter/assets/icon.png"),
         ("../open3ALogo.svg", "res/scalable.svg"),
     ]
     for src, dst in copies:
