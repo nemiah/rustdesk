@@ -560,6 +560,7 @@ jobs:
           msbuild-architecture: ${{ matrix.job.arch == 'aarch64' && 'arm64' || 'x86' }}
 
       - name: Build MSI custom actions
+        if: false # open3A: nicht benoetigt
         if: env.UPLOAD_ARTIFACT == 'true'
         working-directory: res/msi
         run: |
@@ -575,6 +576,7 @@ jobs:
         run: python res/job.py sign_files "./res/msi/CustomActions/$env:MSI_PLATFORM/Release" .dll
 
       - name: Build msi
+        if: false # open3A: nicht benoetigt
         # Both packages must embed the same signed DLL. Rebuilding the project reference would replace it.
         # Builds the MSI for the matrix arch. res/msi (WiX v4 + native CustomActions) carries
         # both x64 and ARM64 platform configs; WcaUtil/DUtil ship arm64 libs. msbuild platform
@@ -590,6 +592,7 @@ jobs:
           sha256sum ../../SignOutput/rustdesk-*.msi
 
       - name: Build pre-built MSI template
+        if: false # open3A: nicht benoetigt
         # Two things this works around: preprocess.py rewrites res/msi in place, so the
         # tree is reset around this second variant; and it locates the app as
         # <app-name>.exe inside the dist, so the dist copy is renamed to match.
@@ -651,6 +654,7 @@ jobs:
           }
 
       - name: Upload unsigned msi template
+        if: false # open3A: nicht benoetigt
         if: env.UPLOAD_ARTIFACT == 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -686,11 +690,11 @@ jobs:
           prerelease: true
           tag_name: ${{ env.TAG_NAME }}
           files: |
-            ./SignOutput/rustdesk-*.msi
             ./SignOutput/rustdesk-*.exe
 
   # The fallback for the flutter version, we use Sciter for 32bit Windows.
   build-for-windows-sciter:
+    if: false # open3A: Sciter/legacy wird nicht gebraucht
     name: ${{ matrix.job.target }} (${{ matrix.job.os }})
     needs: [validate-update-metadata-keys]
     runs-on: ${{ matrix.job.os }}
@@ -1354,7 +1358,7 @@ jobs:
             rustdesk*-${{ matrix.job.arch }}.dmg
 
   publish-signed-update-metadata:
-    needs: [build-for-windows-flutter, build-for-windows-sciter, build-for-macOS]
+    needs: [build-for-windows-flutter, build-for-macOS]
     runs-on: ubuntu-22.04
     if: ${{ inputs.upload-artifact && inputs.publish-update-metadata && github.repository == 'rustdesk/rustdesk' }}
     concurrency:
@@ -1492,7 +1496,6 @@ jobs:
     needs:
       - build-for-macOS
       - build-for-windows-flutter
-      - build-for-windows-sciter
     runs-on: ubuntu-latest
     if: ${{ inputs.upload-artifact }}
     steps:
@@ -2865,7 +2868,7 @@ jobs:
           path: ${{ env.DEB }}
 
   build-rustdesk-linux-sciter:
-    if: ${{ inputs.upload-artifact }}
+    if: false # open3A: Sciter/legacy wird nicht gebraucht
     needs: [validate-update-metadata-keys]
     runs-on: ${{ matrix.job.on }}
     name: build-rustdesk-linux-sciter ${{ matrix.job.target }}
@@ -3194,7 +3197,6 @@ jobs:
     name: Build flatpak ${{ matrix.job.target }}${{ matrix.job.suffix }}
     needs:
       - build-rustdesk-linux
-      - build-rustdesk-linux-sciter
     runs-on: ${{ matrix.job.on }}
     if: ${{ inputs.upload-artifact }}
     strategy:
