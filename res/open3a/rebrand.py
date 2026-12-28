@@ -101,6 +101,13 @@ def main():
         "PRODUCT_BUNDLE_IDENTIFIER = com.carriez.flutterHbb",
         f"PRODUCT_BUNDLE_IDENTIFIER = {bundle}",
     )
+    # the pbxproj build settings override the xcconfig -> patch them too
+    sub_once(
+        "flutter/macos/Runner.xcodeproj/project.pbxproj",
+        "PRODUCT_BUNDLE_IDENTIFIER = com.carriez.rustdesk;",
+        f"PRODUCT_BUNDLE_IDENTIFIER = {bundle};",
+        count=3,
+    )
     sub_once(
         "flutter/macos/Runner/Configs/AppInfo.xcconfig",
         "PRODUCT_COPYRIGHT = Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved.",
