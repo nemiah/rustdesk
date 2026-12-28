@@ -144,20 +144,21 @@ def main():
     icons = ROOT / "res" / "open3a" / "icons"
     copies = [
         ("open3a.icns", "flutter/macos/Runner/AppIcon.icns"),
-        ("open3a.ico", "flutter/windows/runner/resources/app_icon.ico"),
-        ("open3a.ico", "res/icon.ico"),
-        ("open3a-32.png", "res/32x32.png"),
-        ("open3a-64.png", "res/64x64.png"),
-        ("open3a-128.png", "res/128x128.png"),
-        ("open3a-256.png", "res/128x128@2x.png"),
-        ("open3a-1024.png", "res/icon.png"),
+        # Windows + Linux-Icons mit weißem Hintergrund (Wunsch: AppImage/Windows)
+        ("open3a-white.ico", "flutter/windows/runner/resources/app_icon.ico"),
+        ("open3a-white.ico", "res/icon.ico"),
+        ("open3a-32-white.png", "res/32x32.png"),
+        ("open3a-64-white.png", "res/64x64.png"),
+        ("open3a-128-white.png", "res/128x128.png"),
+        ("open3a-256-white.png", "res/128x128@2x.png"),
+        ("open3a-1024-white.png", "res/icon.png"),
         # horizontal wordmark for the in-app logo (home page, max 300x60)
         ("open3a-h.png", "flutter/assets/logo.png"),
         ("open3a-h.png", "flutter/assets/logo_light.png"),
         ("open3a-h-light.png", "flutter/assets/logo_dark.png"),
         # square logo for loadIcon() (assets/icon.png is gitignored upstream)
         ("open3a-512.png", "flutter/assets/icon.png"),
-        ("../open3ALogo.svg", "res/scalable.svg"),
+        ("../open3ALogo-white.svg", "res/scalable.svg"),
     ]
     for src, dst in copies:
         shutil.copyfile(icons / src, ROOT / dst)
