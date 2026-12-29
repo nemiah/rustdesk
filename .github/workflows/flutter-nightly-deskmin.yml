@@ -1,9 +1,8 @@
 name: Flutter Nightly Build (open3A Deskmin)
 
 on:
-  schedule:
-    # open3A Deskmin (support build) every night, 30 minutes after the desk build
-    - cron: "30 0 * * *"
+  # open3A: Nightly-Builds deaktiviert — Build bei Bedarf manuell
+  # (Actions -> "Flutter Nightly Build (open3A Deskmin)" -> Run workflow)
   workflow_dispatch:
 
 jobs:

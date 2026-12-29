@@ -1,9 +1,8 @@
 name: Flutter Nightly Build
 
 on:
-  schedule:
-    # open3A Desk (customer build) every night
-    - cron: "0 0 * * *"
+  # open3A: Nightly-Builds deaktiviert — Build bei Bedarf manuell
+  # (Actions -> "Flutter Nightly Build" -> Run workflow)
   workflow_dispatch:
 
 jobs:
